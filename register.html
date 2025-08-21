@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #333;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-bar {
+            background-color: #444;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .nav-bar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav-bar li {
+            margin-right: 20px;
+        }
+
+        .nav-bar a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .nav-bar a:hover {
+            color: #00ff00;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #333;
+            border: 1px solid #555;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .welcome {
+            display: flex;
+            align-items: center;
+            animation: fadeIn 2s ease-in-out;
+            margin-bottom: 20px;
+        }
+
+        .welcome h1 {
+            font-size: 32px;
+            margin: 0;
+            flex: 1; /* Allow the heading to take available space */
+        }
+
+        .welcome h2 {
+            font-size: 24px;
+            margin: 0;
+            text-align: right; /* Align text to the right */
+            flex: 1; /* Allow the heading to take available space */
+        }
+
+        .logo {
+            width: 100px; /* Adjust the size of the logo */
+            height: 100px; /* Adjust the size of the logo */
+            border-radius: 50%; /* Make the logo circular */
+            object-fit: cover; /* Ensure the image covers the circle */
+            margin-right: 20px; /* Space between logo and text */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #555;
+            border-radius: 5px;
+            background-color: #444;
+            color: #fff;
+        }
+
+        .register-button {
+            text-align: center;
+        }
+
+        .register-button button[type="submit"] {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .register-button button[type="submit"]:hover {
+            background-color: #3e8e41;
+        }
+
+        .password-strength {
+            margin-bottom: 20px;
+        }
+
+        .password-strength span {
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .password-strength .weak {
+            color: #ff0000;
+        }
+
+        .password-strength .moderate {
+            color: #ff9900;
+        }
+
+        .password-strength .strong {
+            color: #00ff00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="welcome">
+            <img src="img1.jpg" alt="Bidder's Paradise Logo" class="logo"> <!-- Replace with your logo image -->
+            <div>
+                <h1> The Bidder's Paradise</h1>
+                <h4>Welcome to the Paradise of Auctions</h4>
+            </div>
+        </div>
+        <form id="register-form">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" required>
+
+            <label for="address">Address:</label>
+            <input type="text" id="address" name="address" required>
+
+            <label for="occupation">Occupation:</label>
+            <select id="occupation" name="occupation" required>
+                <option value="">Select your occupation</option>
+                <option value="business">Business</option>
+                <option value="private">Private</option>
+                <option value="government">Government</option>
+            </select>
+
+            <label for="salary">Salary:</label>
+            <select id="salary" name="salary" required>
+                <option value="">Select your salary range</option>
+                <option value="20000-50000">20,000 - 50,000</option>
+                <option value="50000-100000">50,000 - 1,00,000</option>
+                <option value="100000-1000000">1,00,000 - 10,00,000</option>
+                <option value="1000000-5000000">10,00,000 - 50,00,000</option>
+                <option value="5000000-10000000">50,00,000 - 1,00,00,000</option>
+                <option value="more-than-10000000">More than 1,00,00,000</option>
+            </select>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+            <div class="password-strength" id="password-strength"></div>
+
+            <div class="register-button">
+                <button type="submit">Register</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('register-form');
+        const passwordInput = document.getElementById('password');
+        const passwordStrength = document.getElementById('password-strength');
+
+        passwordInput.addEventListener('input', () => {
+            const password = passwordInput.value;
+            let strength = 'Weak';
+            let colorClass = 'weak';
+
+            if (password.length >= 8 && /[A-Z]/.test(password) && /[0-9]/.test(password)) {
+                strength = 'Strong';
+                colorClass = 'strong';
+            } else if (password.length >= 6) {
+                strength = 'Moderate';
+                colorClass = 'moderate';
+            }
+
+            passwordStrength.innerHTML = `<span class="${colorClass}">Password strength: ${strength}</span>`;
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Registration functionality goes here
+            console.log('Registration successful!');
+            // Redirect to home page after registration
+            location.href = 'index.html';
+        });
+    </script>
+    <footer>
+       <center> <p>&copy; Bidder's Paradise </p></center>
+    </footer>
+</body>
+</html>

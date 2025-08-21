@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Bidder's Paradise</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom right, #1e1e1e, #2e2e2e);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        marquee {
+            font-weight: bold;
+            color: yellow;
+            font-size: 16px;
+            padding: 5px;
+        }
+
+        nav {
+            background-color: #222;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        nav a {
+            float: left;
+            display: flex;
+            color: #f2f2f2;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            justify-content: center;
+            width: 250px;
+            transition: background-color 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: #28a745;
+            color: #fff;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            color: #f1c40f;
+            justify-content: space-between;
+            background-color: #111;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 20px;
+            cursor: pointer;
+            border: 3px solid #fff;
+        }
+
+        .welcome h1 {
+            margin: 0;
+            font-size: 36px;
+            color: #f39c12;
+            text-shadow: 1px 1px 5px black;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            background-color: #333;
+            border-radius: 5px;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+            z-index: 1;
+            margin-top: 20px;
+            left: 200px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 10px 20px;
+            color: #f2f2f2;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .dropdown a:hover {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .teams-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .team-widget {
+            background-color: #222;
+            border: 2px solid #555;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px;
+            width: 280px;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .team-widget:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 255, 0, 0.3);
+        }
+
+        .team-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            object-fit: cover;
+            border: 2px solid #fff;
+        }
+
+        .team-widget h2 {
+            color: #00d9ff;
+            margin-bottom: 10px;
+        }
+
+        .bid-now-button {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+
+        .bid-now-button:hover:enabled {
+            background-color: #27ae60;
+        }
+
+        .bid-now-button:disabled {
+            background-color: #666;
+            color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .purchased-list {
+            list-style-type: none;
+            padding: 10px 0 0 0;
+            margin: 0;
+        }
+
+        .purchased-list li {
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .sold-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .sold-button {
+            background-color: red;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 5px 10px rgba(255, 0, 0, 0.4);
+            transition: background-color 0.3s ease;
+        }
+
+        .sold-button:hover {
+            background-color: darkred;
+        }
+
+        .timer-container {
+            text-align: center;
+            background-color: #111;
+            padding: 10px;
+            font-size: 18px;
+            color: #00ffcc;
+            margin: 10px;
+            border: 2px dashed #00ffcc;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .team-widget {
+                width: 90%;
+            }
+
+            nav a {
+                width: auto;
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
+        
+    </style>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <marquee direction="left" behavior="scroll" loop="-1" scrollamount="10" bgcolor="red" height="20">
+        INDIAN PREMIOUR LEAGUE ONLINE AUCTION 2024
+    <span style="color: green;">Bid for your favorite players!</span>
+
+        <span style="color: blue;">Good luck!</span>
+    </marquee>
+
+    <header>
+        <img src="ipl img8.jpg" alt="Bidder's Paradise Logo" class="logo" onclick="toggleDropdown()">
+        <div class="dropdown" id="dropdownMenu">
+            <a href="index.html">Home</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="About Us.html">About Us</a>
+            <a href="register.html">Log Out</a>
+        </div>
+    </header>
+
+    <div class="timer-container" style="display:none">
+        <p>Time Remaining: <span id="timer">60</span> seconds</p>
+    </div>
+
+    <ul id="playersList" class="players-list"></ul>
+
+    <div class="teams-container">
+        <!-- Team widgets (as in your original code) -->
+        <!-- Keep your 10 team blocks exactly as they are -->
+        <!-- ... -->
+        <!-- Example for one team, rest follow below like your original -->
+        <div class="team-widget" id="team1">
+            <h2>Team 1</h2>
+            <img src="rr img2.jpg" alt="Team 1 Logo" class="team-logo">
+            <p>Budget: <span id="budget-team1">12000</span></p>
+            <button class="bid-now-button" disabled>Bid Now</button>
+            <ul id="players-team1" class="purchased-list">
+                <li><strong>Purchased Players:</strong></li>
+            </ul>
+        </div>
+<div class="team-widget" id="team2">
+            <h2>Team 2</h2>
+            <img src="team2logo.avif" alt="Team 2 Logo" class="team-logo"> <!-- Replace with your team logo -->
+            <p>Budget: <span id="budget-team2">12000</span></p>
+            <button class="bid-now-button" disabled>Bid Now</button>
+            <ul id="players-team2" class="purchased-list">
+                <li><strong>Purchased Players:</strong></li>
+            </ul>
+        </div>
+
+        <div class="team-widget" id="team3">
+            <h2>Team 3</h2>
+            <img src="rcb img6.jpg" alt="Team 3 Logo" class="team-logo"> <!-- Replace with your team logo -->
+            <p>Budget: <span id="budget-team3">12000</span></p>
+            <button class="bid-now-button" disabled>Bid Now</button>
+            <ul id="players-team3" class="purchased-list">
+                <li><strong>Purchased Players:</strong></li>
+            </ul>
+        </div>
+
+        <div class="team-widget" id="team4">
+            <h2>Team 4</h2>
+            <img src="mi img 10.jpg" alt="Team 4 Logo" class="team-logo"> <!-- Replace with your team logo -->
+            <p>Budget: <span id="budget-team4">12000</span></p>
+            <button class="bid-now-button" disabled>Bid Now</button>
+            <ul id="players-team4" class="purchased-list">
+                <li><strong>Purchased Players:</strong></li>
+            </ul>
+        </div>
+
+        <div class="team-widget" id="team5">
+            <h2>Team 5</h2>
+            <img src="srh img7.jpg" alt="Team 5 Logo" class="team-logo"> <!-- Replace with your team logo -->
+            <p>Budget: <span id="budget-team5">12000</span></p>
+            <button class="bid-now-button" disabled>Bid Now</button>
+            <ul id="players-team5" class="purchased-list">
+                <li><strong>Purchased Players:</strong></li>
+            </ul>
+        </div>
+
+        <div class="team-widget" id="team6">
+            <h2>Team 6</h2>
+            <img src="lsg. img9.jpg" alt="Team 6 Logo" class="team-logo"> <!-- Replace with your team logo -->
+            <p>Budget: <span id="budget-team6">12000</span></p>
+            <button class="bid-now-button" disabled>Bid Now</button>
+            <ul id="players-team6" class="purchased-list">
+                <li><strong>Purchased Players:</strong></li>
+            </ul>
+        </div>
+
+        <div class="team-widget" id="team7">
+            <h2>Team 7</h2>
+            <img src="gt img3.jpg" alt="Team 7 Logo" class="team-logo"> <!-- Replace with your team logo -->
+            <p>Budget: <span id="budget-team7">12000</span></p>
+            <button class="bid-now-button" disabled>Bid Now</button>
+            <ul id="players-team7" class="purchased-list">
+                <li><strong>Purchased Players:</strong></li>
+            </ul>
+        </div>
+
+        <div class="team-widget" id="team8">
+            <h2>Team 8</h2>
+            <img src="kkr img5.jpg" alt="Team 8 Logo" class="team-logo"> <!-- Replace with your team logo -->
+            <p>Budget: <span id="budget-team8">12000</span></p>
+            <button class="bid-now-button" disabled>Bid Now</button>
+            <ul id="players-team8" class="purchased-list">
+                <li><strong>Purchased Players:</strong></li>
+            </ul>
+        </div>
+
+        <div class="team-widget" id="team9">
+            <h2>Team 9</h2>
+            <img src="team9logo.avif" alt="Team 9 Logo" class="team-logo"> <!-- Replace with your team logo -->
+            <p>Budget: <span id="budget-team9">12000</span></p>
+            <button class="bid-now-button" disabled>Bid Now</button>
+            <ul id="players-team9" class="purchased-list">
+                <li><strong>Purchased Players:</strong></li>
+            </ul>
+        </div>
+
+        <div class="team-widget" id="team10">
+            <h2>Team 10</h2>
+            <img src="dc img4.jpg" alt="Team 10 Logo" class="team-logo"> <!-- Replace with your team logo -->
+            <p>Budget: <span id="budget-team10">12000</span></p>
+            <button class="bid-now-button" disabled>Bid Now</button>
+            <ul id="players-team10" class="purchased-list">
+                <li><strong>Purchased Players:</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="sold-container">
+        <button id="soldButton" class="sold-button" onclick="sellPlayer()">SOLD</button>
+    </div>
+
+    <script>
+        function toggleDropdown() {
+            const dropdown = document.getElementById('dropdownMenu');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.logo')) {
+                const dropdowns = document.getElementsByClassName("dropdown");
+                for (let i = 0; i < dropdowns.length; i++) {
+                    const openDropdown = dropdowns[i];
+                    if (openDropdown.style.display === 'block') {
+                        openDropdown.style.display = 'none';
+                    }
+                }
+            }
+        };
+
+        function sellPlayer() {
+            alert("Player sold!");
+        }
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
